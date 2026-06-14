@@ -1,0 +1,194 @@
+================================================================
+CALCOLATRICE PRO - PWA -> APK Android
+Istruzioni passo-passo
+================================================================
+
+Questa cartella contiene la versione web (PWA) della calcolatrice.
+Seguendo questi 3 passi avrai un APK installabile su Android.
+
+Tempo totale: circa 20-30 minuti (la prima volta).
+Costo: ZERO.
+
+
+================================================================
+TAPPA 1 - GITHUB (5 minuti)
+================================================================
+Pubblichi i file su GitHub Pages, un sito che ti offre gratis
+un URL HTTPS dove ospitare la tua PWA.
+
+1.1 Crea un account su https://github.com/signup
+    - Inserisci email, una password, scegli un nome utente
+    - Conferma email (clicca link che ricevi)
+    - Skip qualsiasi tour iniziale
+
+1.2 Crea un nuovo repository:
+    - In alto a destra clicca "+" -> "New repository"
+    - Repository name: scrivi   calcolatrice-pro
+    - Lascia "Public" selezionato (obbligatorio per Pages gratuita)
+    - SPUNTA "Add a README file"
+    - Clicca "Create repository"
+
+1.3 Carica TUTTI i file di questa cartella:
+    - Nel tuo nuovo repo, clicca "Add file" -> "Upload files"
+    - Trascina nel browser TUTTI questi file:
+        * index.html
+        * app.js
+        * manifest.json
+        * sw.js
+        * icon-192.png
+        * icon-512.png
+        * icon-192-maskable.png
+        * icon-512-maskable.png
+    - In fondo scrivi "Caricamento app" e clicca "Commit changes"
+
+1.4 Attiva GitHub Pages:
+    - Nel repo, clicca "Settings" (in alto)
+    - Nel menu di sinistra, clicca "Pages"
+    - Sotto "Source": seleziona "Deploy from a branch"
+    - Sotto "Branch": scegli "main" e "/(root)", poi "Save"
+    - ASPETTA 1-2 MINUTI
+    - Refresha la pagina Settings -> Pages
+    - In alto vedrai una scritta verde con il tuo URL:
+        https://TUONOME.github.io/calcolatrice-pro/
+
+1.5 TEST: apri quell'URL dal PC.
+    - Devi vedere la calcolatrice funzionante.
+    - Se vedi un 404, aspetta altri 2 minuti e riprova.
+
+
+================================================================
+TAPPA 2 - INSTALLA SUL TELEFONO COME PWA (2 minuti)
+================================================================
+Questo è il metodo più veloce. Non hai un APK come file, ma hai
+un'icona sulla home che si comporta esattamente come un'app.
+
+2.1 Sul telefono Android, apri CHROME (non altri browser)
+
+2.2 Vai all'URL: https://TUONOME.github.io/calcolatrice-pro/
+    (sostituisci TUONOME con il tuo nome utente GitHub)
+
+2.3 Lascia caricare completamente la pagina (15-20 secondi)
+
+2.4 Tocca il menu di Chrome (3 puntini in alto a destra)
+
+2.5 Cerca una di queste voci:
+    - "Installa app"  (questa è la migliore)
+    - "Aggiungi a schermata Home"
+    Tocca quella che trovi.
+
+2.6 Conferma. Ti appare un'icona sulla home del telefono.
+
+2.7 Tocca l'icona. L'app parte a TUTTO SCHERMO, senza la
+    barra del browser - sembra una vera app nativa.
+
+
+================================================================
+TAPPA 3 - APK VERO E PROPRIO (opzionale, 5 minuti)
+================================================================
+Se vuoi un file .apk vero (per installarlo manualmente
+o condividerlo), usa il tool gratis di Microsoft:
+
+3.1 Dal tuo PC, vai su https://www.pwabuilder.com/
+
+3.2 Nel campo grande di input incolla il tuo URL:
+    https://TUONOME.github.io/calcolatrice-pro/
+
+3.3 Clicca "Start" (o "Analyze")
+    - PWA Builder analizza la tua app
+    - Mostra un punteggio (i dettagli non sono importanti)
+
+3.4 In cima alla pagina dei risultati, clicca "Package for stores"
+    o "Publish" se appare diversamente.
+
+3.5 Scegli la tab "Android"
+
+3.6 Clicca "Generate Package"
+    - Compila i campi se richiesti (Package ID per esempio
+      potrebbe essere "com.tuonome.calcpro")
+    - Clicca "Download" per scaricare lo ZIP
+
+3.7 Apri lo ZIP scaricato. Dentro c'è un file .apk firmato.
+
+3.8 TRASFERISCI L'APK sul telefono (cavo USB, email a te stesso,
+    Google Drive, WhatsApp Web verso il tuo numero, ecc.)
+
+3.9 Sul telefono, apri il file .apk
+    - Probabilmente la prima volta ti chiede di "abilitare
+      l'installazione da origini sconosciute" - segui le istruzioni
+      che appaiono sullo schermo (Impostazioni -> Sicurezza ->
+      Origini sconosciute -> ON per il browser/file manager).
+
+3.10 Tocca "Installa". L'app si installa come una qualsiasi app
+     scaricata dal Play Store.
+
+
+================================================================
+COSA CONTIENE QUESTA APP
+================================================================
+
+Tre modalità di calcolo:
+- Semplice: 4 operazioni base + memoria (MC/MR/M+/M-)
+- Scientifica: sin/cos/tan + inverse + iperboliche + arc-iperb.,
+  log/ln/eˣ/10ˣ, x²/x³/√/³√, 1/x, n!, EXP, π, e
+  con i toggle 2ndF e HYP (come la Sharp EL-501T)
+  con sottomodalità STAT per le statistiche (media, σ, s, ecc.)
+- Economica: TAX+/TAX-, IVA configurabile, MU/MD
+
+Indicatori grandi e colorati sopra il display:
+- DEG/RAD - clicca per cambiare
+- F/DEC0-4 - cifre decimali fisse, clicca per cambiare
+- 5/4 / UP / DOWN - modalità arrotondamento
+- M - memoria attiva
+- 2ndF / HYP / STAT - toggles modalità scientifica
+- IVA% - aliquota economica configurabile
+
+Display:
+- Riga delle operazioni grande (22px ambra chiaro), editabile
+- Riga risultato enorme (48px, verde positivo / rosso negativo)
+- Auto-shrink quando l'espressione è lunga
+
+Nastro:
+- Storico completo dei calcoli
+- Precedenza operatori (× ÷ prima di + -)
+- Note editabili direttamente sulla carta (in blu)
+- Pulsante cestino su ogni calcolo (cancellazione selettiva)
+- Esportazione PNG e PDF
+- Tutto si salva automaticamente nel browser
+
+Funziona OFFLINE dopo la prima apertura.
+
+
+================================================================
+AGGIORNARE L'APP IN FUTURO
+================================================================
+
+Se in futuro voglio modificarti l'app:
+1. Ti darò nuovi file index.html / app.js
+2. Sostituiscili nel repo GitHub (Add file -> Upload files)
+3. La PWA si aggiorna AUTOMATICAMENTE sul telefono al prossimo
+   avvio (il service worker scarica la nuova versione)
+
+Per gli APK invece dovresti ri-generare e re-installare a mano.
+
+
+================================================================
+PROBLEMI COMUNI
+================================================================
+
+"Non vedo 'Installa app' nel menu Chrome"
+  -> Verifica di aver caricato TUTTI i file (manifest, sw, icone)
+  -> L'URL DEVE iniziare con https:// (GitHub Pages lo fa di default)
+  -> Aspetta 30 secondi sulla pagina prima di provare l'install
+  -> Su alcuni Chrome la voce è "Aggiungi a Home" e basta
+
+"Funziona online ma offline no"
+  -> Apri l'app almeno una volta CON internet. Il service worker
+     cachera' tutto. Dalla seconda volta funzionera' anche offline.
+
+"L'icona sulla home è generica"
+  -> Disinstalla, ricarica la pagina, reinstalla.
+
+"Errore 404 sul mio URL GitHub Pages"
+  -> Aspetta 2-3 minuti dopo aver salvato le impostazioni Pages
+  -> Verifica che il branch impostato sia "main" e root "/"
+  -> I file devono essere nella ROOT del repo, non in sottocartelle
